@@ -48,10 +48,12 @@ async def to_code(config):
     await cg.register_component(var, config)
     await uart.register_uart_device(var, config)
 
-    # esphome_version = parse_esphome_version()
-    # Добавили
-    parsed_version = Version.parse(const.__version__)
-    esphome_version = (parsed_version.major, parsed_version.minor, parsed_version.patch)
-    #
+    # Ключевое изменение: получить объект Version, затем извлечь атрибуты для формирования кортежа
+    from esphome.core import Version
+    from esphome import const
+    
+    ver_obj = Version.parse(const.__version__)
+    esphome_version = (ver_obj.major, ver_obj.minor, ver_obj.patch)  # Теперь это кортеж
+
     if (2025, 12, 0) <= esphome_version < (2026, 3, 0):
         uart.request_wake_loop_on_rx()
