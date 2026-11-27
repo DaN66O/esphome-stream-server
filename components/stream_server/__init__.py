@@ -49,6 +49,9 @@ async def to_code(config):
     await uart.register_uart_device(var, config)
 
     # esphome_version = parse_esphome_version()
-    esphome_version = Version.parse(const.__version__)
+    # Добавили
+    parsed_version = Version.parse(const.__version__)
+    esphome_version = (parsed_version.major, parsed_version.minor, parsed_version.patch)
+    #
     if (2025, 12, 0) <= esphome_version < (2026, 3, 0):
         uart.request_wake_loop_on_rx()
